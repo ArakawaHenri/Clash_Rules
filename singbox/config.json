@@ -10,6 +10,12 @@
     "interval": "30m",
     "domain_resolver": "local-dns"
   },
+  "http_clients": [
+    {
+      "tag": "proxy-http",
+      "detour": "通用代理"
+    }
+  ],
   "dns": {
     "servers": [
       {
@@ -237,7 +243,7 @@
       ],
       "auto_route": true,
       "strict_route": true,
-      "stack": "mixed",
+      "stack": "gvisor",
       "endpoint_independent_nat": true
     },
     {
@@ -1871,6 +1877,7 @@
   "route": {
     "auto_detect_interface": true,
     "default_domain_resolver": "local-dns",
+    "default_http_client": "proxy-http",
     "final": "未归类",
     "rules": [
       {
