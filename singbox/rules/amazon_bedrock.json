@@ -1,0 +1,11 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_regex": [
+        "^bedrock-runtime\\.[a-zA-Z0-9-]+\\.amazonaws\\.com$",
+        "^bedrock\\.[a-zA-Z0-9-]+\\.amazonaws\\.com$"
+      ]
+    }
+  ]
+}

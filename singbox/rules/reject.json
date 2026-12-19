@@ -1,0 +1,28 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "port": [
+        53,
+        853
+      ]
+    },
+    {
+      "domain": [
+        "msmp.abchina.com.cn"
+      ]
+    },
+    {
+      "domain_suffix": [
+        "ahdohpiechei.com",
+        "nexusedgeio.com"
+      ]
+    },
+    {
+      "ip_cidr": [
+        "203.107.1.0/24",
+        "203.119.206.0/24"
+      ]
+    }
+  ]
+}

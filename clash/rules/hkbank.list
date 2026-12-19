@@ -8,8 +8,9 @@ DOMAIN-SUFFIX,etnet.com.hk
 # CNCBI
 DOMAIN-SUFFIX,cncbinternational.com
 
-# Airstar
+# Airstar (EleBank)
 DOMAIN-SUFFIX,airstarbank.com
+DOMAIN-SUFFIX,elebank.com
 
 # Livi
 DOMAIN-SUFFIX,livibank.com
@@ -32,8 +33,9 @@ DOMAIN-SUFFIX,icbcasia.com
 # NCB
 DOMAIN-SUFFIX,ncb.com.hk
 
-# PAO
+# PAO (Ping An Digital Bank)
 DOMAIN-SUFFIX,paob.com.hk
+DOMAIN-SUFFIX,pingandb.com
 
 # WeLab
 DOMAIN-SUFFIX,welab.bank

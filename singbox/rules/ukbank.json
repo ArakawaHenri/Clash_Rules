@@ -1,0 +1,24 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "barclays.co.uk",
+        "aquacard.co.uk",
+        "hsbc.co.uk",
+        "lloydsbank.com",
+        "santander.co.uk",
+        "bankofscotland.co.uk",
+        "natwest.com",
+        "halifax.co.uk",
+        "newdaycards.com",
+        "totallymoney.com",
+        "chase.co.uk",
+        "experian.co.uk",
+        "monzo.com",
+        "yonder.com",
+        "yondercard.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2554 @@
+{
+  "log": {
+    "level": "warn",
+    "timestamp": true
+  },
+  "ntp": {
+    "enabled": true,
+    "server": "time.apple.com",
+    "server_port": 123,
+    "interval": "30m",
+    "domain_resolver": "local-dns"
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "tls",
+        "tag": "remote-dns",
+        "server": "8.8.8.8",
+        "server_port": 853,
+        "detour": "通用代理"
+      },
+      {
+        "type": "tls",
+        "tag": "cloudflare-dns",
+        "server": "1.1.1.1",
+        "server_port": 853,
+        "detour": "通用代理"
+      },
+      {
+        "type": "tls",
+        "tag": "local-dns",
+        "server": "223.5.5.5",
+        "server_port": 853
+      },
+      {
+        "type": "local",
+        "tag": "system-dns"
+      },
+      {
+        "type": "fakeip",
+        "tag": "fakeip-dns",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/18"
+      }
+    ],
+    "rules": [
+      {
+        "domain_suffix": [
+          "cloudflareclient.com"
+        ],
+        "action": "route",
+        "server": "cloudflare-dns"
+      },
+      {
+        "rule_set": [
+          "geosite-private"
+        ],
+        "action": "route",
+        "server": "system-dns"
+      },
+      {
+        "domain_suffix": [
+          "securelogin.com.cn",
+          "captive.apple.com",
+          "hotspot.cslwifi.com",
+          "m2m",
+          "injections.adguard.org",
+          "local.adguard.org",
+          "_tcp",
+          "bogon",
+          "_msdcs",
+          "msftncsi.com"
+        ],
+        "action": "route",
+        "server": "system-dns"
+      },
+      {
+        "domain": [
+          "ntp.ntsc.ac.cn",
+          "clock.neu.edu.cn",
+          "time1.cloud.tencent.com",
+          "time-ios.apple.com",
+          "musicapi.taihe.com",
+          "music.taihe.com",
+          "songsearch.kugou.com",
+          "trackercdn.kugou.com",
+          "api-jooxtt.sanook.com",
+          "api.joox.com",
+          "joox.com",
+          "streamoc.music.tc.qq.com",
+          "mobileoc.music.tc.qq.com",
+          "isure.stream.qqmusic.qq.com",
+          "dl.stream.qqmusic.qq.com",
+          "aqqmusic.tc.qq.com",
+          "amobile.music.tc.qq.com",
+          "proxy.golang.org",
+          "fcm.googleapis.com",
+          "mtalk.google.com",
+          "alt1-mtalk.google.com",
+          "alt2-mtalk.google.com",
+          "alt3-mtalk.google.com",
+          "alt4-mtalk.google.com",
+          "alt5-mtalk.google.com",
+          "alt6-mtalk.google.com",
+          "alt7-mtalk.google.com",
+          "alt8-mtalk.google.com",
+          "api.xmpush.xiaomi.com",
+          "api-push.vivo.com.cn",
+          "ff.dorado.sdo.com"
+        ],
+        "action": "route",
+        "server": "remote-dns"
+      },
+      {
+        "domain_suffix": [
+          "example",
+          "invalid",
+          "localhost",
+          "test",
+          "local",
+          "lan",
+          "localdomain",
+          "home.arpa",
+          "10.in-addr.arpa",
+          "16.172.in-addr.arpa",
+          "17.172.in-addr.arpa",
+          "18.172.in-addr.arpa",
+          "19.172.in-addr.arpa",
+          "20.172.in-addr.arpa",
+          "21.172.in-addr.arpa",
+          "22.172.in-addr.arpa",
+          "23.172.in-addr.arpa",
+          "24.172.in-addr.arpa",
+          "25.172.in-addr.arpa",
+          "26.172.in-addr.arpa",
+          "27.172.in-addr.arpa",
+          "28.172.in-addr.arpa",
+          "29.172.in-addr.arpa",
+          "30.172.in-addr.arpa",
+          "31.172.in-addr.arpa",
+          "168.192.in-addr.arpa",
+          "254.169.in-addr.arpa",
+          "time.edu.cn",
+          "ntp.org.cn",
+          "pool.ntp.org",
+          "music.163.com",
+          "126.net",
+          "kuwo.cn",
+          "y.qq.com",
+          "xiami.com",
+          "music.migu.cn",
+          "msftconnecttest.com",
+          "localhost.ptlogin2.qq.com",
+          "localhost.sec.qq.com",
+          "srv.nintendo.net",
+          "xnotify.xboxlive.com",
+          "ipv6.microsoft.com",
+          "battlenet.com.cn",
+          "wotgame.cn",
+          "wggames.cn",
+          "wowsgame.cn",
+          "wargaming.net",
+          "pvp.net",
+          "heartbeat.belkin.com",
+          "linksys.com",
+          "linksyssmartwifi.com",
+          "router.asus.com",
+          "mesu.apple.com",
+          "swscan.apple.com",
+          "swquery.apple.com",
+          "swdownload.apple.com",
+          "swcdn.apple.com",
+          "swdist.apple.com",
+          "lens.l.google.com",
+          "push.hicloud.com",
+          "push.dbankcloud.com",
+          "push.apple.com",
+          "push.oppomobile.com",
+          "nflxvideo.net",
+          "square-enix.com",
+          "finalfantasyxiv.com",
+          "ffxiv.com",
+          "ff14.sdo.com",
+          "mcdn.bilivideo.cn",
+          "media.dssott.com"
+        ],
+        "action": "route",
+        "server": "remote-dns"
+      },
+      {
+        "domain_regex": [
+          "^[^.]+$",
+          "^time\\.[^.]+\\.com$",
+          "^time\\.[^.]+\\.gov$",
+          "^time\\.[^.]+\\.edu\\.cn$",
+          "^time\\.[^.]+\\.apple\\.com$",
+          "^time1\\.[^.]+\\.com$",
+          "^time2\\.[^.]+\\.com$",
+          "^time3\\.[^.]+\\.com$",
+          "^time4\\.[^.]+\\.com$",
+          "^time5\\.[^.]+\\.com$",
+          "^time6\\.[^.]+\\.com$",
+          "^time7\\.[^.]+\\.com$",
+          "^ntp\\.[^.]+\\.com$",
+          "^ntp1\\.[^.]+\\.com$",
+          "^ntp2\\.[^.]+\\.com$",
+          "^ntp3\\.[^.]+\\.com$",
+          "^ntp4\\.[^.]+\\.com$",
+          "^ntp5\\.[^.]+\\.com$",
+          "^ntp6\\.[^.]+\\.com$",
+          "^ntp7\\.[^.]+\\.com$",
+          "^ntp\\.[^.]+\\.cn$",
+          "(^|\\.)stun(\\.[^.]+){1,4}$",
+          "(^|\\.)xbox\\.[^.]+\\.microsoft\\.com$"
+        ],
+        "action": "route",
+        "server": "remote-dns"
+      },
+      {
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "action": "route",
+        "server": "fakeip-dns"
+      }
+    ],
+    "final": "remote-dns"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": [
+        "172.19.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "auto_route": true,
+      "strict_route": true,
+      "stack": "mixed",
+      "endpoint_independent_nat": true
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 7890
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "DIRECT"
+    },
+    {
+      "type": "selector",
+      "tag": "节点选择",
+      "outbounds": [
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "节点备选",
+      "outbounds": [
+        "🇸🇬 新加坡",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "手动选择",
+      "outbounds": [
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "通用代理",
+      "outbounds": [
+        "节点选择",
+        "节点备选",
+        "手动选择",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "通用直连",
+      "outbounds": [
+        "DIRECT",
+        "节点选择",
+        "节点备选",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Google",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "FCM",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Huawei",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "YouTube",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "TikTok",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Spotify",
+      "outbounds": [
+        "流媒体",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Netflix",
+      "outbounds": [
+        "流媒体",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "巴哈姆特",
+      "outbounds": [
+        "🇹🇼 台湾",
+        "通用代理",
+        "节点备选",
+        "通用直连",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "网易云音乐",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "哔哩哔哩",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇲🇴 澳门",
+        "🇹🇼 台湾",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "香港银行",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "英国银行",
+      "outbounds": [
+        "🇬🇧 英国",
+        "通用代理",
+        "节点备选",
+        "通用直连",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "国内媒体",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "国外媒体",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Microsoft",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "OneDrive",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Xbox",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Apple",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Adobe",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Telegram",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Discord",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "海外AI",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "DeepSeek",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Bing",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "GitHub",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Epic",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Sony",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Steam",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "SteamCN",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "SteamCDN",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Blizzard",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Origin",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "Ubisoft",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "HoYoGames",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "流媒体",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "流媒体 自动测速",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "国内站点",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "国内IP",
+      "outbounds": [
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "GFWList",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "本地",
+      "outbounds": [
+        "DIRECT",
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "下载工具",
+      "outbounds": [
+        "DIRECT",
+        "通用直连",
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "未归类",
+      "outbounds": [
+        "通用代理",
+        "节点备选",
+        "🇭🇰 香港",
+        "🇹🇼 台湾",
+        "🇸🇬 新加坡",
+        "🇯🇵 日本",
+        "🇺🇸 美国",
+        "🇰🇷 韩国",
+        "🇲🇴 澳门",
+        "🇬🇧 英国",
+        "🇫🇷 法国",
+        "🇩🇪 德国",
+        "🇧🇷 巴西",
+        "🇹🇭 泰国",
+        "🇲🇾 马来西亚",
+        "🇻🇳 越南",
+        "🇮🇳 印度",
+        "🇹🇷 土耳其",
+        "🇦🇷 阿根廷",
+        "🇵🇭 菲律宾",
+        "🇷🇺 俄罗斯",
+        "🇨🇳 中国",
+        "手动选择",
+        "通用直连"
+      ]
+    },
+    {
+      "type": "selector",
+      "tag": "🇭🇰 香港",
+      "outbounds": [
+        "🇭🇰 香港 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇭🇰 香港 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇹🇼 台湾",
+      "outbounds": [
+        "🇹🇼 台湾 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇹🇼 台湾 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇸🇬 新加坡",
+      "outbounds": [
+        "🇸🇬 新加坡 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇸🇬 新加坡 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇯🇵 日本",
+      "outbounds": [
+        "🇯🇵 日本 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇯🇵 日本 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇺🇸 美国",
+      "outbounds": [
+        "🇺🇸 美国 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇺🇸 美国 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇰🇷 韩国",
+      "outbounds": [
+        "🇰🇷 韩国 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇰🇷 韩国 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇲🇴 澳门",
+      "outbounds": [
+        "🇲🇴 澳门 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇲🇴 澳门 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇬🇧 英国",
+      "outbounds": [
+        "🇬🇧 英国 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇬🇧 英国 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇫🇷 法国",
+      "outbounds": [
+        "🇫🇷 法国 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇫🇷 法国 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇩🇪 德国",
+      "outbounds": [
+        "🇩🇪 德国 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇩🇪 德国 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇧🇷 巴西",
+      "outbounds": [
+        "🇧🇷 巴西 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇧🇷 巴西 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇹🇭 泰国",
+      "outbounds": [
+        "🇹🇭 泰国 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇹🇭 泰国 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇲🇾 马来西亚",
+      "outbounds": [
+        "🇲🇾 马来西亚 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇲🇾 马来西亚 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇻🇳 越南",
+      "outbounds": [
+        "🇻🇳 越南 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇻🇳 越南 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇮🇳 印度",
+      "outbounds": [
+        "🇮🇳 印度 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇮🇳 印度 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇹🇷 土耳其",
+      "outbounds": [
+        "🇹🇷 土耳其 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇹🇷 土耳其 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇦🇷 阿根廷",
+      "outbounds": [
+        "🇦🇷 阿根廷 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇦🇷 阿根廷 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇵🇭 菲律宾",
+      "outbounds": [
+        "🇵🇭 菲律宾 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇵🇭 菲律宾 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇷🇺 俄罗斯",
+      "outbounds": [
+        "🇷🇺 俄罗斯 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇷🇺 俄罗斯 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "selector",
+      "tag": "🇨🇳 中国",
+      "outbounds": [
+        "🇨🇳 中国 自动测速",
+        "DIRECT"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🇨🇳 中国 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://connect.rom.miui.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    },
+    {
+      "type": "urltest",
+      "tag": "流媒体 自动测速",
+      "outbounds": [
+        "DIRECT"
+      ],
+      "url": "https://cp.cloudflare.com/generate_204",
+      "interval": "5m",
+      "tolerance": 50
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "default_domain_resolver": "local-dns",
+    "final": "未归类",
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "rule_set": [
+          "reject",
+          "httpdns"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "geosite-private",
+          "geoip-private"
+        ],
+        "outbound": "本地"
+      },
+      {
+        "rule_set": [
+          "download"
+        ],
+        "outbound": "下载工具"
+      },
+      {
+        "rule_set": [
+          "openai",
+          "anthropic",
+          "amazon-bedrock",
+          "google-gemini",
+          "apple-intelligence",
+          "category-ai-noncn"
+        ],
+        "outbound": "海外AI"
+      },
+      {
+        "domain_suffix": [
+          "colab.research.google.com"
+        ],
+        "outbound": "海外AI"
+      },
+      {
+        "rule_set": [
+          "deepseek"
+        ],
+        "outbound": "DeepSeek"
+      },
+      {
+        "rule_set": [
+          "category-ads-all"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "google-fcm"
+        ],
+        "outbound": "FCM"
+      },
+      {
+        "rule_set": [
+          "youtube"
+        ],
+        "outbound": "YouTube"
+      },
+      {
+        "rule_set": [
+          "google"
+        ],
+        "outbound": "Google"
+      },
+      {
+        "rule_set": [
+          "huawei"
+        ],
+        "outbound": "Huawei"
+      },
+      {
+        "rule_set": [
+          "tiktok"
+        ],
+        "outbound": "TikTok"
+      },
+      {
+        "rule_set": [
+          "spotify"
+        ],
+        "outbound": "Spotify"
+      },
+      {
+        "rule_set": [
+          "bing"
+        ],
+        "outbound": "Bing"
+      },
+      {
+        "rule_set": [
+          "github"
+        ],
+        "outbound": "GitHub"
+      },
+      {
+        "rule_set": [
+          "onedrive"
+        ],
+        "outbound": "OneDrive"
+      },
+      {
+        "rule_set": [
+          "xbox"
+        ],
+        "outbound": "Xbox"
+      },
+      {
+        "rule_set": [
+          "microsoft"
+        ],
+        "outbound": "Microsoft"
+      },
+      {
+        "rule_set": [
+          "apple"
+        ],
+        "outbound": "Apple"
+      },
+      {
+        "rule_set": [
+          "adobe"
+        ],
+        "outbound": "Adobe"
+      },
+      {
+        "rule_set": [
+          "telegram",
+          "geoip-telegram"
+        ],
+        "outbound": "Telegram"
+      },
+      {
+        "rule_set": [
+          "discord"
+        ],
+        "outbound": "Discord"
+      },
+      {
+        "rule_set": [
+          "epic"
+        ],
+        "outbound": "Epic"
+      },
+      {
+        "rule_set": [
+          "sony"
+        ],
+        "outbound": "Sony"
+      },
+      {
+        "rule_set": [
+          "steam-cdn"
+        ],
+        "outbound": "SteamCDN"
+      },
+      {
+        "rule_set": [
+          "steam-cn"
+        ],
+        "outbound": "SteamCN"
+      },
+      {
+        "rule_set": [
+          "steam"
+        ],
+        "outbound": "Steam"
+      },
+      {
+        "rule_set": [
+          "blizzard",
+          "blizzard-custom"
+        ],
+        "outbound": "Blizzard"
+      },
+      {
+        "rule_set": [
+          "origin"
+        ],
+        "outbound": "Origin"
+      },
+      {
+        "rule_set": [
+          "ubisoft",
+          "ubisoft-custom"
+        ],
+        "outbound": "Ubisoft"
+      },
+      {
+        "rule_set": [
+          "hoyogames",
+          "hoyogames-custom"
+        ],
+        "outbound": "HoYoGames"
+      },
+      {
+        "rule_set": [
+          "netflix",
+          "geoip-netflix"
+        ],
+        "outbound": "Netflix"
+      },
+      {
+        "rule_set": [
+          "bahamut"
+        ],
+        "outbound": "巴哈姆特"
+      },
+      {
+        "rule_set": [
+          "netease-music"
+        ],
+        "outbound": "网易云音乐"
+      },
+      {
+        "rule_set": [
+          "bilibili"
+        ],
+        "outbound": "哔哩哔哩"
+      },
+      {
+        "rule_set": [
+          "hkbank"
+        ],
+        "outbound": "香港银行"
+      },
+      {
+        "rule_set": [
+          "ukbank"
+        ],
+        "outbound": "英国银行"
+      },
+      {
+        "rule_set": [
+          "china-media"
+        ],
+        "outbound": "国内媒体"
+      },
+      {
+        "rule_set": [
+          "proxy-media"
+        ],
+        "outbound": "国外媒体"
+      },
+      {
+        "rule_set": [
+          "gfw"
+        ],
+        "outbound": "GFWList"
+      },
+      {
+        "rule_set": [
+          "unban",
+          "cn"
+        ],
+        "outbound": "国内站点"
+      },
+      {
+        "action": "resolve",
+        "server": "remote-dns"
+      },
+      {
+        "rule_set": [
+          "china-company-ip"
+        ],
+        "outbound": "国内站点"
+      },
+      {
+        "rule_set": [
+          "geoip-cn"
+        ],
+        "outbound": "国内IP"
+      }
+    ],
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "reject",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/reject.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "httpdns",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-httpdns-cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-private",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/private.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-private",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/private.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "download",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/download.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "openai",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/openai.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "anthropic",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/anthropic.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "amazon-bedrock",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/amazon_bedrock.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "google-gemini",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google-gemini.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "apple-intelligence",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple-intelligence.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "category-ai-noncn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ai-!cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "deepseek",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/deepseek.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "category-ads-all",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/category-ads-all.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "google-fcm",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/googlefcm.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "youtube",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/youtube.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "google",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/google.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "huawei",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/huawei.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "tiktok",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/tiktok.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "spotify",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/spotify.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "bing",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/bing.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "github",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/github.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "onedrive",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/onedrive.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "xbox",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/xbox.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "microsoft",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/microsoft.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "apple",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/apple.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "adobe",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/adobe.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "telegram",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/telegram.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-telegram",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/telegram.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "discord",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/discord.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "epic",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/epicgames.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "sony",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/sony.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "steam-cdn",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/steam_cdn.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "steam-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/steam@cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "steam",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/steam.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "blizzard",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/blizzard.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "blizzard-custom",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/blizzard.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "origin",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/ea.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "ubisoft",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/ubisoft.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "ubisoft-custom",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/ubisoft.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "hoyogames",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/mihoyo.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "hoyogames-custom",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/hoyogames.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "netflix",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/netflix.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-netflix",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/netflix.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "bahamut",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/bahamut.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "netease-music",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/netease_music.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "bilibili",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/bilibili.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "hkbank",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/hkbank.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "ukbank",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/ukbank.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "china-media",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/china_media.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "proxy-media",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/proxy_media.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "gfw",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/gfw.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "unban",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/unban.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geosite/cn.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "china-company-ip",
+        "format": "source",
+        "url": "https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/singbox/rules/china_company_ip.json",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/sing/geo/geoip/cn.srs",
+        "update_interval": "1d"
+      }
+    ]
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "store_fakeip": true,
+      "store_dns": true
+    }
+  }
+}

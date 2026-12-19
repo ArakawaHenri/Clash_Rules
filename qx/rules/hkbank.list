@@ -8,8 +8,9 @@ HOST-SUFFIX,etnet.com.hk,香港银行
 # CNCBI
 HOST-SUFFIX,cncbinternational.com,香港银行
 
-# Airstar
+# Airstar (EleBank)
 HOST-SUFFIX,airstarbank.com,香港银行
+HOST-SUFFIX,elebank.com,香港银行
 
 # Livi
 HOST-SUFFIX,livibank.com,香港银行
@@ -32,8 +33,9 @@ HOST-SUFFIX,icbcasia.com,香港银行
 # NCB
 HOST-SUFFIX,ncb.com.hk,香港银行
 
-# PAO
+# PAO (Ping An Digital Bank)
 HOST-SUFFIX,paob.com.hk,香港银行
+HOST-SUFFIX,pingandb.com,香港银行
 
 # WeLab
 HOST-SUFFIX,welab.bank,香港银行

@@ -2,9 +2,9 @@ mixed-port: 7890
 allow-lan: false # 不允许局域网连接
 bind-address: "*"
 ipv6: true
-udp: true
 log-level: warning
-external-controller: 127.0.0.1:9463
+# external-controller: 127.0.0.1:9463
+# secret: 请替换为随机密钥（如 openssl rand -base64 32），或改用 external-controller-unix
 # external-ui: ui
 # external-ui-url: 'https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip'
 unified-delay: true
@@ -14,15 +14,14 @@ geo-auto-update: true
 geo-update-interval: 24
 tcp-concurrent: true
 find-process-mode: strict
-global-client-fingerprint: chrome
 profile:
   store-selected: true
   store-fake-ip: true
 geox-url:
   geoip: "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geoip.dat"
   geosite: "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geosite.dat"
-  mmdb: "https://gitlab.com/Masaiki/GeoIP2-CN/-/raw/release/Country.mmdb"
-  asn: "https://gitlab.com/Loon0x00/loon_data/-/raw/main/geo/GeoLite2-ASN.mmdb"
+  mmdb: "https://raw.githubusercontent.com/Hackl0us/GeoIP2-CN/release/Country.mmdb"
+  asn: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/GeoLite2-ASN.mmdb"
 tun:
   enable: true
   stack: mixed
@@ -32,15 +31,40 @@ tun:
   auto-route: true
   strict-route: true
   auto-detect-interface: true
+  endpoint-independent-nat: true
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - Mijia Cloud
+    - "+.push.apple.com"
+ntp:
+  enable: true
+  write-to-system: false
+  server: time.apple.com
+  port: 123
+  interval: 30
 dns:
   enable: true
+  cache-algorithm: arc
   enhanced-mode: fake-ip
-  prefer-h3: true
+  prefer-h3: false
   nameserver:
-    - tls://8.8.8.8:853
-    - tls://[2001:4860:4860::8888]:853
+    - tls://8.8.8.8:853#通用代理
+    - tls://[2001:4860:4860::8888]:853#通用代理
   direct-nameserver:
     - tls://223.5.5.5:853
+  direct-nameserver-follow-policy: true
   proxy-server-nameserver:
     - tls://223.5.5.5:853
   respect-rules: true
@@ -160,7 +184,14 @@ dns:
     - "+.stun.l.google.com"
     - "fcm.googleapis.com"
     - "mtalk.google.com"
-    - "alt*-mtalk.google.com"
+    - "alt1-mtalk.google.com"
+    - "alt2-mtalk.google.com"
+    - "alt3-mtalk.google.com"
+    - "alt4-mtalk.google.com"
+    - "alt5-mtalk.google.com"
+    - "alt6-mtalk.google.com"
+    - "alt7-mtalk.google.com"
+    - "alt8-mtalk.google.com"
     - "+.push.hicloud.com"
     - "+.push.dbankcloud.com"
     - "api.xmpush.xiaomi.com"
@@ -177,7 +208,7 @@ dns:
     - "+.media.dssott.com"
     - "geosite:private"
   nameserver-policy:
-    "+.cloudflareclient.com": "tls://1.1.1.1:853"
+    "+.cloudflareclient.com": tls://1.1.1.1:853#通用代理
     "+.securelogin.com.cn": system
     "+.captive.apple.com": system
     "+.hotspot.cslwifi.com": system
@@ -194,10 +225,152 @@ proxy-providers:
     url: PUT_YOUR_SUB_URL_HERE
     type: http
     interval: 86400
+    exclude-filter: "(?i)官网|套餐|流量|到期|剩余|订阅|群组|频道|地址|expire|traffic|reset"
     health-check:
       enable: true
-      url: http://cp.cloudflare.com/generate_204
-      interval: 60
+      url: https://cp.cloudflare.com/generate_204
+      interval: 300
+      lazy: true
+
+x-anchors:
+  proxies_proxy: &proxies_proxy
+    - 通用代理
+    - 节点备选
+    - 🇭🇰 香港
+    - 🇹🇼 台湾
+    - 🇸🇬 新加坡
+    - 🇯🇵 日本
+    - 🇺🇸 美国
+    - 🇰🇷 韩国
+    - 🇲🇴 澳门
+    - 🇬🇧 英国
+    - 🇫🇷 法国
+    - 🇩🇪 德国
+    - 🇧🇷 巴西
+    - 🇹🇭 泰国
+    - 🇲🇾 马来西亚
+    - 🇻🇳 越南
+    - 🇮🇳 印度
+    - 🇹🇷 土耳其
+    - 🇦🇷 阿根廷
+    - 🇵🇭 菲律宾
+    - 🇷🇺 俄罗斯
+    - 🇨🇳 中国
+    - 手动选择
+    - 通用直连
+  proxies_direct: &proxies_direct
+    - 通用直连
+    - 通用代理
+    - 节点备选
+    - 🇭🇰 香港
+    - 🇹🇼 台湾
+    - 🇸🇬 新加坡
+    - 🇯🇵 日本
+    - 🇺🇸 美国
+    - 🇰🇷 韩国
+    - 🇲🇴 澳门
+    - 🇬🇧 英国
+    - 🇫🇷 法国
+    - 🇩🇪 德国
+    - 🇧🇷 巴西
+    - 🇹🇭 泰国
+    - 🇲🇾 马来西亚
+    - 🇻🇳 越南
+    - 🇮🇳 印度
+    - 🇹🇷 土耳其
+    - 🇦🇷 阿根廷
+    - 🇵🇭 菲律宾
+    - 🇷🇺 俄罗斯
+    - 🇨🇳 中国
+    - 手动选择
+  proxies_stream: &proxies_stream
+    - 流媒体
+    - 通用代理
+    - 节点备选
+    - 🇭🇰 香港
+    - 🇹🇼 台湾
+    - 🇸🇬 新加坡
+    - 🇯🇵 日本
+    - 🇺🇸 美国
+    - 🇰🇷 韩国
+    - 🇲🇴 澳门
+    - 🇬🇧 英国
+    - 🇫🇷 法国
+    - 🇩🇪 德国
+    - 🇧🇷 巴西
+    - 🇹🇭 泰国
+    - 🇲🇾 马来西亚
+    - 🇻🇳 越南
+    - 🇮🇳 印度
+    - 🇹🇷 土耳其
+    - 🇦🇷 阿根廷
+    - 🇵🇭 菲律宾
+    - 🇷🇺 俄罗斯
+    - 🇨🇳 中国
+    - 手动选择
+    - 通用直连
+  proxies_direct_first: &proxies_direct_first
+    - DIRECT
+    - 通用直连
+    - 通用代理
+    - 节点备选
+    - 🇭🇰 香港
+    - 🇹🇼 台湾
+    - 🇸🇬 新加坡
+    - 🇯🇵 日本
+    - 🇺🇸 美国
+    - 🇰🇷 韩国
+    - 🇲🇴 澳门
+    - 🇬🇧 英国
+    - 🇫🇷 法国
+    - 🇩🇪 德国
+    - 🇧🇷 巴西
+    - 🇹🇭 泰国
+    - 🇲🇾 马来西亚
+    - 🇻🇳 越南
+    - 🇮🇳 印度
+    - 🇹🇷 土耳其
+    - 🇦🇷 阿根廷
+    - 🇵🇭 菲律宾
+    - 🇷🇺 俄罗斯
+    - 🇨🇳 中国
+    - 手动选择
+  fallback_base: &fallback_base
+    type: fallback
+    interval: 300
+    lazy: true
+    url: https://cp.cloudflare.com/generate_204
+    disable-udp: false
+    timeout: 5000
+    max-failed-times: 3
+    hidden: true
+    include-all: true
+  urltest_base: &urltest_base
+    type: url-test
+    interval: 300
+    lazy: true
+    url: https://cp.cloudflare.com/generate_204
+    disable-udp: false
+    timeout: 5000
+    max-failed-times: 3
+    hidden: true
+    include-all: true
+  rp_classical: &rp_classical
+    type: http
+    behavior: classical
+    interval: 86400
+    format: text
+  rp_domain: &rp_domain
+    type: http
+    behavior: domain
+    interval: 86400
+    format: mrs
+  rp_ipcidr: &rp_ipcidr
+    type: http
+    behavior: ipcidr
+    interval: 86400
+    format: mrs
+
 proxy-groups:
   - name: 节点选择
     type: select
@@ -210,6 +383,7 @@ proxy-groups:
       - 🇰🇷 韩国
       - 🇲🇴 澳门
       - 🇬🇧 英国
+      - 🇫🇷 法国
       - 🇩🇪 德国
       - 🇧🇷 巴西
       - 🇹🇭 泰国
@@ -234,6 +408,7 @@ proxy-groups:
       - 🇰🇷 韩国
       - 🇲🇴 澳门
       - 🇬🇧 英国
+      - 🇫🇷 法国
       - 🇩🇪 德国
       - 🇧🇷 巴西
       - 🇹🇭 泰国
@@ -249,8 +424,7 @@ proxy-groups:
       - DIRECT
   - name: 手动选择
     type: select
-    include-all-providers: true
-    include-all-proxies: true
+    include-all: true
     proxies:
       - 🇭🇰 香港
       - 🇹🇼 台湾
@@ -260,6 +434,7 @@ proxy-groups:
       - 🇰🇷 韩国
       - 🇲🇴 澳门
       - 🇬🇧 英国
+      - 🇫🇷 法国
       - 🇩🇪 德国
       - 🇧🇷 巴西
       - 🇹🇭 泰国
@@ -274,188 +449,25 @@ proxy-groups:
       - DIRECT
   - name: Google
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: FCM
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: Huawei
     type: select
-    proxies:
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct
   - name: YouTube
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: TikTok
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: Spotify
     type: select
-    proxies:
-      - 流媒体
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_stream
   - name: Netflix
     type: select
-    proxies:
-      - 流媒体
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_stream
   - name: 巴哈姆特
     type: select
     proxies:
@@ -501,524 +513,70 @@ proxy-groups:
       - 手动选择
   - name: 国内媒体
     type: select
-    proxies:
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct
   - name: 国外媒体
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: Microsoft
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: OneDrive
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: Xbox
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: Apple
     type: select
-    proxies:
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct
   - name: Adobe
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: Telegram
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: Discord
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: 海外AI
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
+  - name: DeepSeek
+    type: select
+    proxies: *proxies_direct
   - name: Bing
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
+  - name: GitHub
+    type: select
+    proxies: *proxies_proxy
   - name: Epic
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: Sony
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: Steam
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: SteamCN
     type: select
-    proxies:
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct
   - name: SteamCDN
     type: select
-    proxies:
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct
   - name: Blizzard
     type: select
-    proxies:
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct
   - name: Origin
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: Ubisoft
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: HoYoGames
     type: select
-    proxies:
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct
   - name: 流媒体
     type: select
     include-all: true
@@ -1035,6 +593,7 @@ proxy-groups:
       - 🇰🇷 韩国
       - 🇲🇴 澳门
       - 🇬🇧 英国
+      - 🇫🇷 法国
       - 🇩🇪 德国
       - 🇧🇷 巴西
       - 🇹🇭 泰国
@@ -1050,82 +609,13 @@ proxy-groups:
     filter: ^(?=.*((?i)流媒体|奈飞|Netflix|NETFLIX|Media)).*$
   - name: 国内站点
     type: select
-    proxies:
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct
   - name: 国内IP
     type: select
-    proxies:
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct
   - name: GFWList
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: 广告
     type: select
     proxies:
@@ -1136,84 +626,13 @@ proxy-groups:
       - 通用直连
   - name: 本地
     type: select
-    proxies:
-      - DIRECT
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct_first
   - name: 下载工具
     type: select
-    proxies:
-      - DIRECT
-      - 通用直连
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
+    proxies: *proxies_direct_first
   - name: 未归类
     type: select
-    proxies:
-      - 通用代理
-      - 节点备选
-      - 🇭🇰 香港
-      - 🇹🇼 台湾
-      - 🇸🇬 新加坡
-      - 🇯🇵 日本
-      - 🇺🇸 美国
-      - 🇰🇷 韩国
-      - 🇲🇴 澳门
-      - 🇬🇧 英国
-      - 🇩🇪 德国
-      - 🇧🇷 巴西
-      - 🇹🇭 泰国
-      - 🇲🇾 马来西亚
-      - 🇻🇳 越南
-      - 🇮🇳 印度
-      - 🇹🇷 土耳其
-      - 🇦🇷 阿根廷
-      - 🇵🇭 菲律宾
-      - 🇷🇺 俄罗斯
-      - 🇨🇳 中国
-      - 手动选择
-      - 通用直连
+    proxies: *proxies_proxy
   - name: 🇭🇰 香港
     type: select
     include-all: true
@@ -1325,7 +744,7 @@ proxy-groups:
       - 🇮🇳 印度 故障转移
       - 🇮🇳 印度 自动测速
       - DIRECT
-    filter: ^(?=.*((?i)🇮🇳|印度|孟买|印度尼西亚|(\b(IN|India)\b))).*$
+    filter: ^(?=.*((?i)🇮🇳|印度|孟买|(\b(IN|India)\b))).*$
   - name: 🇹🇷 土耳其
     type: select
     include-all: true
@@ -1373,468 +792,134 @@ proxy-groups:
       - 🇨🇳 中国 故障转移
       - 🇨🇳 中国 自动测速
       - DIRECT
-    filter: ^(?=.*((?i)🇨🇳|中国|回国|中国[^台])).*$
+    filter: ^(?=.*((?i)🇨🇳|中国[^台]|回国)).*$
   - name: 🇭🇰 香港 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇭🇰|香港|(\b(HK|Hong Kong)\b))).*$
   - name: 🇹🇼 台湾 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇹🇼|台湾|新竹|高雄|花莲|(\b(TW|Taiwan|Hsinchu|Kaohsiung|Hualien)\b))).*$
   - name: 🇯🇵 日本 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|Japan)\b))).*$
   - name: 🇰🇷 韩国 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|Korea)\b))).*$
   - name: 🇸🇬 新加坡 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇸🇬|新加坡|狮城|(\b(SG|Singapore)\b))).*$
   - name: 🇺🇸 美国 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|United States)\b))).*$
   - name: 🇬🇧 英国 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇬🇧|英国|伦敦|(\b(UK|United Kingdom)\b))).*$
   - name: 🇫🇷 法国 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇫🇷|法国|(\b(FR|France)\b))).*$
   - name: 🇩🇪 德国 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇩🇪|德国|(\b(DE|Germany)\b))).*$
   - name: 🇧🇷 巴西 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇧🇷|巴西|(\b(BR|Brazil)\b))).*$
   - name: 🇹🇭 泰国 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇹🇭|泰国|曼谷|(\b(TH|Thailand)\b))).*$
   - name: 🇲🇾 马来西亚 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇲🇾|马来西亚|吉隆坡|(\b(MY|Malaysia)\b))).*$
   - name: 🇻🇳 越南 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇻🇳|越南|(\b(VN|Vietnam)\b))).*$
   - name: 🇮🇳 印度 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
-    filter: ^(?=.*((?i)🇮🇳|印度|孟买|印度尼西亚|(\b(IN|India)\b))).*$
+    <<: *fallback_base
+    filter: ^(?=.*((?i)🇮🇳|印度|孟买|(\b(IN|India)\b))).*$
   - name: 🇹🇷 土耳其 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇹🇷|土耳其|(\b(TR|Turkey)\b))).*$
   - name: 🇦🇷 阿根廷 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇦🇷|阿根廷|(\b(AR|Argentina)\b))).*$
   - name: 🇵🇭 菲律宾 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇵🇭|菲律宾|(\b(PH|Philippines)\b))).*$
   - name: 🇷🇺 俄罗斯 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇷🇺|俄罗斯|莫斯科|俄|(\b(RU|Russia)\b))).*$
   - name: 🇲🇴 澳门 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)🇲🇴|澳门|(\b(MO|Macau)\b))).*$
   - name: 🇨🇳 中国 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://connect.rom.miui.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
-    filter: ^(?=.*((?i)🇨🇳|中国|回国|中国[^台])).*$
+    <<: *fallback_base
+    url: https://connect.rom.miui.com/generate_204
+    filter: ^(?=.*((?i)🇨🇳|中国[^台]|回国)).*$
   - name: 流媒体 故障转移
-    type: fallback
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *fallback_base
     filter: ^(?=.*((?i)流媒体|奈飞|Netflix|NETFLIX|Media)).*$
   - name: 🇭🇰 香港 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇭🇰|香港|(\b(HK|Hong Kong)\b))).*$
   - name: 🇹🇼 台湾 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇹🇼|台湾|新竹|高雄|花莲|(\b(TW|Taiwan|Hsinchu|Kaohsiung|Hualien)\b))).*$
   - name: 🇯🇵 日本 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|Japan)\b))).*$
   - name: 🇰🇷 韩国 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|Korea)\b))).*$
   - name: 🇸🇬 新加坡 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇸🇬|新加坡|狮城|(\b(SG|Singapore)\b))).*$
   - name: 🇺🇸 美国 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|United States)\b))).*$
   - name: 🇬🇧 英国 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇬🇧|英国|伦敦|(\b(UK|United Kingdom)\b))).*$
   - name: 🇫🇷 法国 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇫🇷|法国|(\b(FR|France)\b))).*$
   - name: 🇩🇪 德国 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇩🇪|德国|(\b(DE|Germany)\b))).*$
   - name: 🇧🇷 巴西 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇧🇷|巴西|(\b(BR|Brazil)\b))).*$
   - name: 🇹🇭 泰国 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇹🇭|泰国|曼谷|(\b(TH|Thailand)\b))).*$
   - name: 🇲🇾 马来西亚 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇲🇾|马来西亚|吉隆坡|(\b(MY|Malaysia)\b))).*$
   - name: 🇻🇳 越南 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇻🇳|越南|(\b(VN|Vietnam)\b))).*$
   - name: 🇮🇳 印度 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
-    filter: ^(?=.*((?i)🇮🇳|印度|孟买|印度尼西亚|(\b(IN|India)\b))).*$
+    <<: *urltest_base
+    filter: ^(?=.*((?i)🇮🇳|印度|孟买|(\b(IN|India)\b))).*$
   - name: 🇹🇷 土耳其 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇹🇷|土耳其|(\b(TR|Turkey)\b))).*$
   - name: 🇦🇷 阿根廷 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇦🇷|阿根廷|(\b(AR|Argentina)\b))).*$
   - name: 🇵🇭 菲律宾 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇵🇭|菲律宾|(\b(PH|Philippines)\b))).*$
   - name: 🇷🇺 俄罗斯 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇷🇺|俄罗斯|莫斯科|俄|(\b(RU|Russia)\b))).*$
   - name: 🇲🇴 澳门 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)🇲🇴|澳门|(\b(MO|Macau)\b))).*$
   - name: 🇨🇳 中国 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://connect.rom.miui.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
-    filter: ^(?=.*((?i)🇨🇳|中国|回国|中国[^台])).*$
+    <<: *urltest_base
+    url: https://connect.rom.miui.com/generate_204
+    filter: ^(?=.*((?i)🇨🇳|中国[^台]|回国)).*$
   - name: 流媒体 自动测速
-    type: url-test
-    interval: 300
-    lazy: true
-    url: http://cp.cloudflare.com/generate_204
-    disable-udp: false
-    timeout: 5000
-    max-failed-times: 3
-    hidden: true
-    include-all: true
+    <<: *urltest_base
     filter: ^(?=.*((?i)流媒体|奈飞|Netflix|NETFLIX|Media)).*$
   - name: 通用代理
     type: select
@@ -1852,320 +937,260 @@ proxy-groups:
       - 手动选择
 rule-providers:
   本地:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/lan.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list
   下载工具:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/download.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Download.list
   拒绝:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/reject.list
     url: https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/clash/rules/reject.list
+  HTTPDNS:
+    <<: *rp_domain
+    path: ./ruleset/httpdns-cn.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-httpdns-cn.mrs
   BanAD:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/ban-ad.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list
   BanProgramAD:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/ban-program-ad.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list
   Google:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/google.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Google.list
   FCM:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/google-fcm.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/GoogleFCM.list
   Huawei:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://fastly.jsdelivr.net/gh/blackmatrix7/ios_rule_script@master/rule/Clash/Huawei/Huawei.list
+    <<: *rp_domain
+    path: ./ruleset/huawei.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/huawei.mrs
   YouTube:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/youtube.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list
   TikTok:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.list
+    <<: *rp_domain
+    path: ./ruleset/tiktok.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.mrs
   Spotify:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/spotify.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Spotify.list
   ChatGPT:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.list
+    <<: *rp_domain
+    path: ./ruleset/openai.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs
   Claude:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.list
+    <<: *rp_domain
+    path: ./ruleset/anthropic.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.mrs
+  DeepSeek:
+    <<: *rp_domain
+    path: ./ruleset/deepseek.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/deepseek.mrs
   AmazonBedrock:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/amazon-bedrock.list
     url: https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/clash/rules/amazon_bedrock.list
   GoogleGemini:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/clash/rules/google_gemini.list
+    <<: *rp_domain
+    path: ./ruleset/google-gemini.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.mrs
   AppleIntelligence:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/clash/rules/apple_intelligence.list
+    <<: *rp_domain
+    path: ./ruleset/apple-intelligence.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-intelligence.mrs
+  OverseasAI:
+    <<: *rp_domain
+    path: ./ruleset/category-ai-noncn.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.mrs
   Bing:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Bing/Bing.list
+    <<: *rp_domain
+    path: ./ruleset/bing.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bing.mrs
+  GitHub:
+    <<: *rp_domain
+    path: ./ruleset/github.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs
   Microsoft:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Microsoft.list
+    <<: *rp_domain
+    path: ./ruleset/microsoft.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.mrs
   OneDrive:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/onedrive.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/OneDrive.list
   Xbox:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Xbox/Xbox.list
+    <<: *rp_domain
+    path: ./ruleset/xbox.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/xbox.mrs
   Apple:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Apple.list
+    <<: *rp_domain
+    path: ./ruleset/apple.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.mrs
   Adobe:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/adobe.list
     url: https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Adobe.list
   Telegram:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Telegram.list
+    <<: *rp_domain
+    path: ./ruleset/telegram.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/telegram.mrs
+  TelegramIP:
+    <<: *rp_ipcidr
+    path: ./ruleset/telegram-ip.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
   Discord:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Discord.list
+    <<: *rp_domain
+    path: ./ruleset/discord.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/discord.mrs
   Epic:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/epic.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Epic.list
   Sony:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Sony.list
+    <<: *rp_domain
+    path: ./ruleset/sony.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/sony.mrs
   Steam:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/steam.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Steam.list
   SteamCN:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/steam-cn.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/SteamCN.list
   SteamCDN:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/steam-cdn.list
     url: https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/Steam_CDN.list
   Blizzard:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Blizzard.list
+    <<: *rp_domain
+    path: ./ruleset/blizzard.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/blizzard.mrs
   Blizzard-custom:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/blizzard-custom.list
     url: https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/clash/rules/blizzard.list
   Origin:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
-    url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Origin.list
+    <<: *rp_domain
+    path: ./ruleset/ea.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/ea.mrs
   Ubisoft:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_domain
+    path: ./ruleset/ubisoft.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/ubisoft.mrs
+  Ubisoft-custom:
+    <<: *rp_classical
+    path: ./ruleset/ubisoft-custom.list
     url: https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/clash/rules/ubisoft.list
   HoYoGames:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_domain
+    path: ./ruleset/mihoyo.mrs
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/mihoyo.mrs
+  HoYoGames-custom:
+    <<: *rp_classical
+    path: ./ruleset/hoyogames-custom.list
     url: https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/clash/rules/hoyogames.list
   Netflix:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/netflix.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list
   巴哈姆特:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/bahamut.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bahamut.list
   网易云音乐:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/netease-music.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/NetEaseMusic.list
   哔哩哔哩:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/bilibili.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Bilibili.list
   香港银行:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/hkbank.list
     url: https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/clash/rules/hkbank.list
   英国银行:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/ukbank.list
     url: https://raw.githubusercontent.com/ArakawaHenri/Clash_Rules/master/clash/rules/ukbank.list
   国内媒体:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/china-media.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaMedia.list
   国外媒体:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/proxy-media.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list
   GFWList:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/gfwlist.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyGFWlist.list
   UnBan:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/unban.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/UnBan.list
   ChinaDomain:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/china-domain.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list
   ChinaCompanyIp:
-    type: http
-    behavior: classical
-    interval: 86400
-    format: text
+    <<: *rp_classical
+    path: ./ruleset/china-company-ip.list
     url: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaCompanyIp.list
 rules:
-  - IP-CIDR,8.8.8.8/32,通用代理,no-resolve
-  - IP-CIDR,1.1.1.1/32,通用代理,no-resolve
-  - IP-CIDR6,2001:4860:4860::8888/128,通用代理,no-resolve
-  - IP-CIDR,223.5.5.5/32,通用直连,no-resolve
   - RULE-SET,拒绝,REJECT,no-resolve
+  - RULE-SET,HTTPDNS,REJECT
   - RULE-SET,本地,本地,no-resolve
   - RULE-SET,下载工具,下载工具,no-resolve
-  - RULE-SET,ChatGPT,海外AI,no-resolve
-  - RULE-SET,Claude,海外AI,no-resolve
+  - RULE-SET,ChatGPT,海外AI
+  - RULE-SET,Claude,海外AI
   - RULE-SET,AmazonBedrock,海外AI,no-resolve
-  - RULE-SET,GoogleGemini,海外AI,no-resolve
-  - RULE-SET,AppleIntelligence,海外AI,no-resolve
+  - RULE-SET,GoogleGemini,海外AI
+  - DOMAIN-SUFFIX,colab.research.google.com,海外AI
+  - RULE-SET,AppleIntelligence,海外AI
+  - RULE-SET,OverseasAI,海外AI
+  - RULE-SET,DeepSeek,DeepSeek
   - RULE-SET,BanAD,广告,no-resolve
   - RULE-SET,BanProgramAD,广告,no-resolve
   - RULE-SET,FCM,FCM,no-resolve
   - RULE-SET,YouTube,YouTube,no-resolve
   - RULE-SET,Google,Google,no-resolve
-  - RULE-SET,Huawei,Huawei,no-resolve
-  - RULE-SET,TikTok,TikTok,no-resolve
+  - RULE-SET,Huawei,Huawei
+  - RULE-SET,TikTok,TikTok
   - RULE-SET,Spotify,Spotify,no-resolve
-  - RULE-SET,Bing,Bing,no-resolve
+  - RULE-SET,Bing,Bing
+  - RULE-SET,GitHub,GitHub
   - RULE-SET,OneDrive,OneDrive,no-resolve
-  - RULE-SET,Xbox,Xbox,no-resolve
-  - RULE-SET,Microsoft,Microsoft,no-resolve
-  - RULE-SET,Apple,Apple,no-resolve
+  - RULE-SET,Xbox,Xbox
+  - RULE-SET,Microsoft,Microsoft
+  - RULE-SET,Apple,Apple
   - RULE-SET,Adobe,Adobe,no-resolve
-  - RULE-SET,Telegram,Telegram,no-resolve
-  - RULE-SET,Discord,Discord,no-resolve
+  - RULE-SET,Telegram,Telegram
+  - RULE-SET,TelegramIP,Telegram,no-resolve
+  - RULE-SET,Discord,Discord
   - RULE-SET,Epic,Epic,no-resolve
-  - RULE-SET,Sony,Sony,no-resolve
+  - RULE-SET,Sony,Sony
   - RULE-SET,SteamCDN,SteamCDN,no-resolve
   - RULE-SET,SteamCN,SteamCN,no-resolve
   - RULE-SET,Steam,Steam,no-resolve
-  - RULE-SET,Blizzard,Blizzard,no-resolve
+  - RULE-SET,Blizzard,Blizzard
   - RULE-SET,Blizzard-custom,Blizzard,no-resolve
-  - RULE-SET,Origin,Origin,no-resolve
-  - RULE-SET,Ubisoft,Ubisoft,no-resolve
-  - RULE-SET,HoYoGames,HoYoGames,no-resolve
+  - RULE-SET,Origin,Origin
+  - RULE-SET,Ubisoft,Ubisoft
+  - RULE-SET,Ubisoft-custom,Ubisoft,no-resolve
+  - RULE-SET,HoYoGames,HoYoGames
+  - RULE-SET,HoYoGames-custom,HoYoGames,no-resolve
   - RULE-SET,Netflix,Netflix,no-resolve
   - RULE-SET,巴哈姆特,巴哈姆特,no-resolve
   - RULE-SET,网易云音乐,网易云音乐,no-resolve
@@ -2177,6 +1202,6 @@ rules:
   - RULE-SET,GFWList,GFWList,no-resolve
   - RULE-SET,UnBan,国内站点,no-resolve
   - RULE-SET,ChinaDomain,国内站点,no-resolve
-  - RULE-SET,ChinaCompanyIp,国内站点,no-resolve
+  - RULE-SET,ChinaCompanyIp,国内站点
   - GEOIP,CN,国内IP
   - MATCH,未归类

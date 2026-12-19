@@ -1,0 +1,27 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "domain_suffix": [
+        "hsbc.com.hk",
+        "bochk.com",
+        "etnet.com.hk",
+        "cncbinternational.com",
+        "airstarbank.com",
+        "elebank.com",
+        "livibank.com",
+        "antbank.hk",
+        "asia.ccb.com",
+        "cmbwinglungbank.com",
+        "fusionbank.com",
+        "icbcasia.com",
+        "ncb.com.hk",
+        "paob.com.hk",
+        "pingandb.com",
+        "welab.bank",
+        "cdn.zaticdn.com",
+        "za.group"
+      ]
+    }
+  ]
+}

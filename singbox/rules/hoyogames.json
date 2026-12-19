@@ -1,0 +1,49 @@
+{
+  "version": 3,
+  "rules": [
+    {
+      "process_name": [
+        "HYP.exe",
+        "GenshinImpact.exe",
+        "ZFGameBrowser.exe",
+        "BH3.exe",
+        "StarRail.exe",
+        "ZenlessZoneZero.exe"
+      ]
+    },
+    {
+      "package_name": [
+        "com.miHoYo.Yuanshen",
+        "com.miHoYo.GenshinImpact",
+        "com.miHoYo.enterprise.NGHSoD",
+        "com.miHoYo.bh3rdJP",
+        "com.miHoYo.hkrpg",
+        "com.HoYoverse.hkrpgoversea",
+        "com.miHoYo.Nap",
+        "com.HoYoverse.Nap"
+      ]
+    },
+    {
+      "port": [
+        22101,
+        22102,
+        8999,
+        16100,
+        23301
+      ]
+    },
+    {
+      "domain": [
+        "hkbundlejpmihayo.akamaized.net",
+        "hkbigfilejpmihayo.akamaized.net",
+        "jp.f.gm.mob.com"
+      ]
+    },
+    {
+      "domain_suffix": [
+        "houkai3rd.com",
+        "starrails.com"
+      ]
+    }
+  ]
+}
