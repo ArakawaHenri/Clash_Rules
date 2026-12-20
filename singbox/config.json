@@ -81,6 +81,14 @@
         "server": "system-dns"
       },
       {
+        "query_type": [
+          "HTTPS",
+          "SVCB"
+        ],
+        "action": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
         "domain": [
           "ntp.ntsc.ac.cn",
           "clock.neu.edu.cn",
@@ -243,8 +251,7 @@
       ],
       "auto_route": true,
       "strict_route": true,
-      "stack": "gvisor",
-      "endpoint_independent_nat": true
+      "stack": "gvisor"
     },
     {
       "type": "mixed",
